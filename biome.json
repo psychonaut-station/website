@@ -9,6 +9,9 @@
 		"includes": ["**", "!!**/bun.lock"]
 	},
 	"formatter": {
+		"enabled": true,
+		"indentStyle": "space",
+		"indentWidth": 4,
 		"lineWidth": 120
 	},
 	"linter": {
@@ -26,12 +29,19 @@
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "single"
+			"quoteStyle": "double",
+			"trailingCommas": "es5",
+			"semicolons": "always"
 		}
 	},
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
 		}
+	},
+	"yaml": {
+			"formatter": {
+					"indentWidth": 2
+			}
 	}
 }
