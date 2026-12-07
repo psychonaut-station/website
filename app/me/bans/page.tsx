@@ -1,5 +1,5 @@
-import Bans from '@/app/ui/player/bans';
+import Bans from "@/app/ui/player/bans";
 
 export default async function Page() {
-	return <Bans />;
+    return <Bans />;
 }

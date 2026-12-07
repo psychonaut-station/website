@@ -1,7 +1,7 @@
-import { type NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from "next/server";
 
-import auth from '@/app/proxy/auth';
-import players from '@/app/proxy/players';
+import auth from "@/app/proxy/auth";
+import players from "@/app/proxy/players";
 
 const proxies = [players, auth];
 
@@ -9,17 +9,17 @@ const proxies = [players, auth];
 // have to be able to statically parsed at compiled-time
 // so need to add entries manually
 export const config = {
-	matcher: ['/players/:ckey*', '/me/:path*', '/verify'],
+    matcher: ["/players/:ckey*", "/me/:path*", "/verify"],
 };
 
 export async function proxy(request: NextRequest) {
-	for (const proxy of proxies) {
-		if (proxy.condition(request)) {
-			const response = await proxy.action(request);
-			if (response) {
-				return response;
-			}
-		}
-	}
-	return NextResponse.next();
+    for (const proxy of proxies) {
+        if (proxy.condition(request)) {
+            const response = await proxy.action(request);
+            if (response) {
+                return response;
+            }
+        }
+    }
+    return NextResponse.next();
 }
