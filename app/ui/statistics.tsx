@@ -59,7 +59,6 @@ function Overview({ overview }: { overview: OverviewData[] }) {
 
 	// workaround for line animation on category change otherwise it doesn't animate
 	// might be related to https://github.com/recharts/recharts/issues/5114
-	// eslint-disable-next-line react-hooks/exhaustive-deps
 	const animated = useMemo(() => Array.from(filtered), [filtered, selectedCategory]);
 
 	return (

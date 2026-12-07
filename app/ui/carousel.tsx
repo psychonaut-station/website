@@ -41,7 +41,7 @@ export default function Carousel({
 	useEffect(() => {
 		const checkDevice = () => {
 			const width = window.innerWidth;
-			let visibleCount;
+			let visibleCount: number;
 
 			if (width <= 360) {
 				visibleCount = breakpoints.mobileSmall;

@@ -6,7 +6,7 @@ import clsx from 'clsx/lite';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { Line, Tooltip as ChartTooltip, type TooltipContentProps,XAxis, YAxis } from 'recharts';
+import { Tooltip as ChartTooltip, Line, type TooltipContentProps,XAxis, YAxis } from 'recharts';
 
 import { departmentColors, jobDepartments, threatTiers } from '@/app/lib/constants';
 import { capitalize } from '@/app/lib/conversion';

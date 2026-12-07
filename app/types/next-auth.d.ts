@@ -22,7 +22,6 @@ declare module 'next-auth' {
   }
 
 	// The OAuth profile returned from Discord provider.
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 	interface Profile extends DiscordProfile {}
 }
 

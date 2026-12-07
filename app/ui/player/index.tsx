@@ -17,7 +17,7 @@ import {
 	removeFriend,
 } from '@/app/lib/actions';
 import { achievementsIcons, roles } from '@/app/lib/constants';
-import type { Friendship, Player } from '@/app/lib/definitions';
+import type { Friendship, Player as PlayerData } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import { achievementsImageLoader } from '@/app/lib/image-loader';
 import { relativeTime } from '@/app/lib/time';
@@ -28,7 +28,7 @@ import { NumberInput } from '@/app/ui/input';
 import { Navigation } from '@/app/ui/navigation';
 
 type PlayerProps = {
-	player: Player;
+	player: PlayerData;
 };
 
 export default function Player({ player }: PlayerProps) {
@@ -124,7 +124,7 @@ export default function Player({ player }: PlayerProps) {
 }
 
 type RoletimeChartProps = {
-	roletime: Player['roletime'];
+	roletime: PlayerData['roletime'];
 };
 
 const tooltipFormatter = (value: number) => [value.toString().replace('.', ','), ''];
@@ -145,7 +145,7 @@ function RoletimeChart({ roletime }: RoletimeChartProps) {
 	});
 
 	const filterJob = useCallback((
-		job: Player['roletime'][number]['job'],
+		job: PlayerData['roletime'][number]['job'],
 		options: typeof chartOptions
 	) => !(
 		(!options.nonRole && roles.nonRoles.includes(job)) ||
@@ -266,7 +266,7 @@ function RoletimeChart({ roletime }: RoletimeChartProps) {
 }
 
 type ActivityChartProps = {
-	activity: Player['activity'];
+	activity: PlayerData['activity'];
 };
 
 function ActivityChart({ activity }: ActivityChartProps) {
@@ -330,7 +330,7 @@ function ActivityTooltip({ active, payload, label, slope }: TooltipContentProps<
 }
 
 type AchievementsProps = {
-	achievements: Player['achievements'];
+	achievements: PlayerData['achievements'];
 };
 
 function Achievements({ achievements }: AchievementsProps) {
@@ -362,7 +362,7 @@ function Achievements({ achievements }: AchievementsProps) {
 }
 
 type BanHistoryProps = {
-	bans: Player['bans'];
+	bans: PlayerData['bans'];
 };
 
 function BanHistory({ bans }: BanHistoryProps) {
@@ -409,7 +409,7 @@ function BanHistory({ bans }: BanHistoryProps) {
 	);
 }
 
-function FriendButton({ player }: { player: Player; }) {
+function FriendButton({ player }: { player: PlayerData; }) {
 	const { data: session } = useSession();
 
 	const ckey = session?.user?.ckey;

@@ -43,7 +43,6 @@ export default function Sprite({ src: source, job, direction = Direction.Front, 
 
 	if (!shouldRender) return null;
 
-	// eslint-disable-next-line prefer-const
 	let [offsetX, offsetY] = directionToOffset(direction);
 	let frameSize = characterSize;
 	let scaleFactor = scale;
