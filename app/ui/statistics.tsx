@@ -1,8 +1,7 @@
 'use client';
 
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
+import { LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Line, Tooltip, type TooltipContentProps, XAxis, YAxis } from 'recharts';
@@ -232,7 +231,7 @@ function Events() {
 				{isLoading && !optimisticEvents && !error && (
 					<div className="w-full flex items-center justify-center">
 						<div className="w-12 h-12 flex items-center justify-center opacity-50">
-							<Icon icon={faSpinner} size="3x" spin />
+							<LoaderCircle className="size-[3em] animate-spin" />
 						</div>
 					</div>
 				)}

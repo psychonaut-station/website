@@ -1,8 +1,7 @@
 'use client';
 
-import { faClock, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
+import { Clock, LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import useSWRImmutable from 'swr/immutable';
@@ -44,7 +43,7 @@ export default function Tickets({ ckey }: { ckey: string; }) {
         <div className="w-full flex flex-col">
           {isLoading && !optimisticTickets && !error && (
             <div className="py-20 flex flex-col items-center justify-center opacity-50">
-							<Icon icon={faSpinner} size="3x" spin/>
+							<LoaderCircle className="size-[3em] animate-spin" />
               <span className="mt-4 text-lg">Ticketler yükleniyor...</span>
             </div>
           )}
@@ -87,7 +86,7 @@ function Ticket({ ticket, ckey }: { ticket: TicketGroup, ckey: string; }) {
           </span>
         </div>
         <div className="text-xs text-gray-500 flex items-center gap-1">
-          <Icon icon={faClock} size="xs" />
+          <Clock className="size-[0.75em]" />
           {new Date(ticket.logs[0].timestamp).toLocaleString()}
         </div>
       </div>

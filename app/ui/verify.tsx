@@ -1,7 +1,6 @@
 'use client';
 
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
+import { LoaderCircle } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { ChangeEvent, Fragment, KeyboardEvent, useEffect,useRef, useState } from 'react';
@@ -144,7 +143,7 @@ export default function Verify() {
         ))}
       </div>
 			<Button onClick={handleSubmit} disabled={isLoading || otp.some(v => v === '')}>
-				{isLoading ? <Icon icon={faSpinner} spin /> : 'Kodu Onayla'}
+				{isLoading ? <LoaderCircle className="animate-spin" /> : 'Kodu Onayla'}
 			</Button>
     </div>
   );

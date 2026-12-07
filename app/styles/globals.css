@@ -17,6 +17,17 @@
   --breakpoint-huge: 2000px;
 }
 
+/* size lucide icons like text, the way fontawesome did. utilities can still override it */
+@layer base {
+  svg.lucide {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+  }
+}
+
 @utility scrollbar-thumb-gray {
   --tw-scrollbar-thumb: gray;
   scrollbar-color: var(--tw-scrollbar-thumb, rgba(156, 163, 175, 0.5))

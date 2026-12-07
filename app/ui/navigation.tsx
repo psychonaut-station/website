@@ -1,6 +1,5 @@
-import { faAngleLeft, faAngleRight, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
+import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react';
 import { ChangeEvent, useCallback, useEffect, useMemo } from 'react';
 
 import { NumberInput } from '@/app/ui/input';
@@ -46,13 +45,13 @@ export function Navigation({ onPrevious, onNext, onChange, min, max, value, id }
 
 	return (
 		<div className="[&>span]:cursor-pointer [&>span]:px-2">
-			<span className="inline-block" onClick={handlePrevious}><Icon icon={faAngleLeft} /></span>
+			<span className="inline-block" onClick={handlePrevious}><ChevronLeft /></span>
 			<div className="inline-flex flex-row items-center">
 				<NumberInput value={value ?? 1} min={min ?? 1} max={max ?? 1} onChange={handleOnChange} />
 				<span className="cursor-default">/</span>
 				<NumberInput value={max ?? 1} disabled min={1} max={max ?? 1} />
 			</div>
-			<span className="inline-block" onClick={handleNext}><Icon icon={faAngleRight} /></span>
+			<span className="inline-block" onClick={handleNext}><ChevronRight /></span>
 			<div id={id} className="relative top-6"></div>
 		</div>
 	);
@@ -108,7 +107,7 @@ export function Pagination({
 				))}
 			</div>
 			<div className="flex items-center gap-1">
-				{loading && <span className="w-5 flex justify-center opacity-50"><Icon icon={faSpinner} spin /></span>}
+				{loading && <span className="w-5 flex justify-center opacity-50"><LoaderCircle className="animate-spin" /></span>}
 				<Navigation id={id} value={page} min={1} max={maxPage} onPrevious={onPrevious} onNext={onNext} onChange={onChange} />
 			</div>
 		</div>

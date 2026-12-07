@@ -1,8 +1,4 @@
 import '@/app/styles/globals.css';
-import '@fortawesome/fontawesome-svg-core/styles.css';
-
-import { config } from '@fortawesome/fontawesome-svg-core';
-config.autoAddCss = false;
 
 import { GeistMono } from 'geist/font/mono';
 import { GeistSans } from 'geist/font/sans';

@@ -1,7 +1,6 @@
 'use client';
 
-import { faCalendarAlt, faClock, faExclamationTriangle, faLayerGroup, faSpinner, faUserShield } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
+import { CalendarDays, Clock, Layers, LoaderCircle, ShieldUser, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import useSWRImmutable from 'swr/immutable';
@@ -50,7 +49,7 @@ function MessageList() {
 			<div className="w-full flex flex-col">
 				{isLoading && !optimisticMessages && !error && (
 					<div className="py-20 flex flex-col items-center justify-center opacity-50">
-						<Icon icon={faSpinner} size="3x" spin/>
+						<LoaderCircle className="size-[3em] animate-spin" />
 						<span className="mt-4 text-lg">Mesajlar yükleniyor...</span>
 					</div>
 				)}
@@ -105,7 +104,7 @@ function NoteList() {
 			<div className="w-full flex flex-col">
 				{isLoading && !optimisticNotes && !error && (
 					<div className="py-20 flex flex-col items-center justify-center opacity-50">
-						<Icon icon={faSpinner} size="3x" spin/>
+						<LoaderCircle className="size-[3em] animate-spin" />
 						<span className="mt-4 text-lg">Notlar yükleniyor...</span>
 					</div>
 				)}
@@ -155,11 +154,11 @@ function Message({ message }: { message: MessageData }) {
     <div className={`flex flex-col gap-3 p-5 pb-3 bg-white/5 border-l-4 rounded-r-md transition-hover hover:bg-white/10 ${activeStyle}`}>
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-wider font-semibold opacity-80">
         <div className="flex items-center gap-2">
-          <Icon icon={faUserShield} className="text-blue-400" />
+          <ShieldUser className="text-blue-400" />
           <span>Admin: <span className="text-white">{message.adminckey}</span></span>
         </div>
         <div className="flex items-center gap-2">
-          <Icon icon={faCalendarAlt} />
+          <CalendarDays />
           <span>{new Date(message.timestamp).toLocaleString('tr-TR')} - {message.days_passed} gün önce</span>
         </div>
       </div>
@@ -174,19 +173,19 @@ function Message({ message }: { message: MessageData }) {
         )}
         {message.round_id && (
           <Link href={`/rounds/${message.round_id}`} className="flex items-center gap-1 hover:text-white transition-colors">
-            <Icon icon={faLayerGroup} size="xs" />
+            <Layers className="size-[0.75em]" />
             <span className="font-bold">Round:</span> #{message.round_id}
           </Link>
         )}
         {message.playtime !== null && (
           <div className="flex items-center gap-1">
-            <Icon icon={faClock} size="xs" />
+            <Clock className="size-[0.75em]" />
             <span className="font-bold">Oynama Süresi:</span> {Math.floor(message.playtime / 60)} saat
           </div>
         )}
         {message.severity && (
           <div className="ml-auto flex items-center gap-1 px-2 py-0.5 rounded-sm bg-white/5">
-            <Icon icon={faExclamationTriangle} size="xs" />
+            <TriangleAlert className="size-[0.75em]" />
             <span className="uppercase">{message.severity}</span>
           </div>
         )}

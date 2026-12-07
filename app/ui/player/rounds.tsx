@@ -1,7 +1,6 @@
 'use client';
 
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
+import { LoaderCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import useSWRImmutable from 'swr/immutable';
@@ -47,7 +46,7 @@ export default function Rounds({ ckey }: { ckey: string; }) {
         <div className="w-full flex flex-col">
           {isLoading && !optimisticRounds && !error && (
             <div className="py-20 flex flex-col items-center justify-center opacity-50">
-              <Icon icon={faSpinner} size="3x" spin/>
+              <LoaderCircle className="size-[3em] animate-spin" />
               <span className="mt-4 text-lg">Roundlar yükleniyor...</span>
             </div>
           )}

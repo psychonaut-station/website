@@ -1,8 +1,7 @@
 'use client';
 
-import { faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
+import { LoaderCircle } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
 import useServer from '@/app/hooks/useServer';
@@ -86,7 +85,7 @@ function ServerSkeleton() {
 			<span className="py-1 mt-2">&nbsp;</span>
 			<div className="h-0 relative bottom-1/2 flex items-center">
 				<div className="w-12 h-12 flex items-center justify-center opacity-50">
-					<Icon icon={faSpinner} size="3x" spin />
+					<LoaderCircle className="size-[3em] animate-spin" />
 				</div>
 			</div>
 		</div>

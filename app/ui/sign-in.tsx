@@ -1,12 +1,11 @@
 'use client';
 
-import { faDiscord } from '@fortawesome/free-brands-svg-icons';
-import { faArrowRight, faSignOutAlt, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
+import { ArrowRight, LoaderCircle, LogOut } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn, signOut, useSession } from 'next-auth/react';
 import { useState } from 'react';
 
+import { DiscordIcon } from '@/app/ui/brand-icons';
 import Button from '@/app/ui/button';
 
 export default function SignIn() {
@@ -48,13 +47,13 @@ export default function SignIn() {
 						<Button onClick={() => router.push(callbackUrl || '/')}>
 							<div className="flex items-center justify-center gap-2">
 								<span>Devam Et</span>
-								<Icon icon={faArrowRight}/>
+								<ArrowRight />
 							</div>
 						</Button>
 						<Button onClick={handleLogout}>
 							<div className="flex items-center justify-center gap-2 text-red-400">
 								<span>Çıkış Yap</span>
-								<Icon icon={faSignOutAlt} />
+								<LogOut />
 							</div>
 						</Button>
           </>
@@ -71,9 +70,9 @@ export default function SignIn() {
             )}
 						<Button onClick={handleLogin} disabled={isLoading}>
 							{isLoading ? (
-								<span><Icon icon={faSpinner} className="animate-spin" /> Bağlanıyor...</span>
+								<span><LoaderCircle className="animate-spin animate-" /> Bağlanıyor...</span>
 							) : (
-								<span><Icon icon={faDiscord} size="lg" /> Discord ile Bağlan</span>
+								<span><DiscordIcon className="size-[1.25em]" /> Discord ile Bağlan</span>
 							)}
 						</Button>
           </>

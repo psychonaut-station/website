@@ -1,19 +1,8 @@
 'use client';
 
-import {
-	faArrowDown,
-	faArrowUp,
-	faQuestion,
-	faSpinner,
-	faUserCheck,
-	faUserClock,
-	faUserFriends,
-	faUserMinus,
-	faUserPlus,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
 import dayjs from 'dayjs';
+import { ArrowDown, ArrowUp, CircleQuestionMark, LoaderCircle, UserRoundCheck, UserRoundClock, UserRoundMinus, UserRoundPlus, UsersRound } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
@@ -117,7 +106,7 @@ export default function Player({ player }: PlayerProps) {
 							className="relative left-[calc(100%+8px)] -top-2 w-4 h-4 opacity-60 hover:opacity-100 transition-opacity cursor-help flex"
 							title="Yalnızca 23.08.2023'den itibaren kalıcı olan banlar listeleniyor"
 						>
-							<Icon icon={faQuestion} className="w-full! h-full!" />
+							<CircleQuestionMark className="w-full! h-full!" />
 						</div>
 					</div>
 					Ban Geçmişi
@@ -331,9 +320,9 @@ function ActivityTooltip({ active, payload, label, slope }: TooltipContentProps<
 					<span className={clsx(rounds > average && 'text-green-300/50' || 'text-red-300/50', 'transition-colors')}>{(Math.round(average * 10) / 10).toString().replace('.', ',')} ort.</span>
 				)}
 				{slope !== 0 && (slope > 0 ? (
-					<span className="text-green-300/50"><Icon icon={faArrowUp} /></span>
+					<span className="text-green-300/50"><ArrowUp /></span>
 				) : (
-					<span className="text-red-300/50"><Icon icon={faArrowDown} /></span>
+					<span className="text-red-300/50"><ArrowDown /></span>
 				))}
 			</div>
 		</div>
@@ -453,7 +442,7 @@ function FriendButton({ player }: { player: Player; }) {
 	if (isLoading) {
 		return (
 			<div className={btnBase}>
-				<Icon icon={faSpinner} spin />
+				<LoaderCircle className="animate-spin" />
 			</div>
 		);
 	}
@@ -466,29 +455,29 @@ function FriendButton({ player }: { player: Player; }) {
 		if (friendship.user_ckey === session?.user?.ckey) { // sent request
 			return (
 				<button className={`group ${btnBase}`} onClick={async () => await declineFriend(friendship.id).then(mutate)}>
-					<Icon icon={faUserClock} className="block! group-hover:hidden!" />
-					<Icon icon={faUserMinus} className="hidden! group-hover:block!" />
+					<UserRoundClock className="block! group-hover:hidden!" />
+					<UserRoundMinus className="hidden! group-hover:block!" />
 				</button>
 			);
 		} else if (friendship.friend_ckey === session?.user?.ckey) {
 			return (
 				<button className={btnBase} onClick={async () => await acceptFriend(friendship.id).then(mutate)}>
-					<Icon icon={faUserCheck} />
+					<UserRoundCheck />
 				</button>
 			);
 		}
 	} else if (friendship?.status === 'accepted') {
 		return (
 			<button className={`group ${btnBase}`} onClick={async () => await removeFriend(friendship.id).then(mutate)}>
-				<Icon icon={faUserFriends} className="block! group-hover:hidden!" />
-				<Icon icon={faUserMinus} className="hidden! group-hover:block!" />
+				<UsersRound className="block! group-hover:hidden!" />
+				<UserRoundMinus className="hidden! group-hover:block!" />
 			</button>
 		);
 	}
 
 	return (
 		<button className={btnBase} onClick={async () => await addFriend(player.ckey).then(mutate)}>
-			<Icon icon={faUserPlus} />
+			<UserRoundPlus />
 		</button>
 	);
 }

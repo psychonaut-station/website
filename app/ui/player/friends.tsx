@@ -1,16 +1,7 @@
 'use client';
 
-import {
-	faAddressCard,
-	faSearch,
-	faSpinner,
-	faUserCheck,
-	faUserClock,
-	faUserFriends,
-	faUserMinus,
-	faUserPlus} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx/lite';
+import { Contact, LoaderCircle, Search, UserRoundCheck, UserRoundClock, UserRoundMinus, UserRoundPlus, UsersRound } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import useSWR from 'swr';
@@ -70,7 +61,7 @@ export default function Friends({ ckey }: { ckey: string; }) {
 						{isLoading && !data && !error && (
 							<div className="w-full flex justify-center">
 								<div className="w-12 h-12 opacity-50">
-									<Icon icon={faSpinner} size="3x" spin/>
+									<LoaderCircle className="size-[3em] animate-spin" />
 								</div>
 							</div>
 						)}
@@ -172,7 +163,7 @@ function FindFriends({ ckey, mutate }: { ckey: string; mutate: () => void; }) {
 			<h2 className="text-white text-lg font-bold text-center md:text-base">Arkadaş Bul</h2>
 			<div className="w-min flex items-center px-3 py-2 bg-white/5 border border-white/10 rounded-sm text-center">
 				<input className="h-full flex-1 bg-transparent outline-hidden" ref={inputRef} onInput={onInput} placeholder="Oyuncu ara"></input>
-				<div className="w-5 flex justify-center"><Icon icon={isLoading ? faSpinner : faSearch} spin={isLoading} className={clsx(isLoading && 'opacity-50', 'text-white align-middle')} /></div>
+				<div className="w-5 flex justify-center">{isLoading ? <LoaderCircle className="animate-spin opacity-50 text-white align-middle" /> : <Search className="text-white align-middle" />}</div>
 			</div>
 			{autocomplete.length !== 0 && (
 				<div className='w-full grid wide:grid-cols-2 ultrawide:grid-cols-3 huge:grid-cols-4 gap-2'>
@@ -225,7 +216,7 @@ function FriendCard(props: FriendCardProps) {
 					href={`/players/${friend}`}
 					className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-lg transition-all duration-200 active:scale-90 bg-gray-500/10 text-gray-500 hover:text-white"
 				>
-					<Icon icon={faAddressCard} className="text-sm sm:text-base" />
+					<Contact className="text-sm sm:text-base" />
 				</Link>
 			</div>
 		</div>
@@ -259,8 +250,8 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 					onClick={() => declineFriend(friendship.id).then(onClick)}
 					title="İsteği iptal et"
 				>
-					<Icon icon={faUserClock} className="block! group-hover/btn:hidden! text-sm sm:text-base" />
-					<Icon icon={faUserMinus} className="hidden! group-hover/btn:block! text-sm sm:text-base" />
+					<UserRoundClock className="block! group-hover/btn:hidden! text-sm sm:text-base" />
+					<UserRoundMinus className="hidden! group-hover/btn:block! text-sm sm:text-base" />
 				</button>
 			);
 		} else if (friendship.friend_ckey === ckey) { // received request
@@ -271,14 +262,14 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 						onClick={() => acceptFriend(friendship.id).then(onClick)}
 						title="Kabul et"
 					>
-						<Icon icon={faUserCheck} className="text-sm sm:text-base" />
+						<UserRoundCheck className="text-sm sm:text-base" />
 					</button>
 					<button
 						className={`${btnBase} bg-red-500/10 text-red-500 hover:bg-red-500/80 hover:text-white`}
 						onClick={() => declineFriend(friendship.id).then(onClick)}
 						title="Reddet"
 					>
-						<Icon icon={faUserMinus} className="text-sm sm:text-base" />
+						<UserRoundMinus className="text-sm sm:text-base" />
 					</button>
 				</>
 			);
@@ -290,8 +281,8 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 				onClick={() => removeFriend(friendship.id).then(onClick)}
 				title="Arkadaşlıktan çıkar"
 			>
-				<Icon icon={faUserFriends} className="block! group-hover/btn:hidden! text-sm sm:text-base" />
-				<Icon icon={faUserMinus} className="hidden! group-hover/btn:block! text-sm sm:text-base" />
+				<UsersRound className="block! group-hover/btn:hidden! text-sm sm:text-base" />
+				<UserRoundMinus className="hidden! group-hover/btn:block! text-sm sm:text-base" />
 			</button>
 		);
 	}
@@ -302,7 +293,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 			onClick={() => addFriend(friend).then(onClick)}
 			title="Arkadaş ekle"
 		>
-			<Icon icon={faUserPlus} className="text-sm sm:text-base" />
+			<UserRoundPlus className="text-sm sm:text-base" />
 		</button>
 	);
 }

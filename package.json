@@ -9,14 +9,10 @@
 		"lint": "next lint"
 	},
 	"dependencies": {
-		"@fortawesome/fontawesome-svg-core": "^6.7.2",
-		"@fortawesome/free-brands-svg-icons": "^6.7.2",
-		"@fortawesome/free-regular-svg-icons": "^6.7.2",
-		"@fortawesome/free-solid-svg-icons": "^6.7.2",
-		"@fortawesome/react-fontawesome": "^0.2.6",
 		"clsx": "^2.1.1",
 		"dayjs": "^1.11.19",
 		"geist": "^1.9.2",
+		"lucide-react": "^1.88.0",
 		"next": "^16.0.7",
 		"next-auth": "^4.24.15",
 		"react": "^19.2.1",
