@@ -1,6 +1,6 @@
 'use client';
 
-export default function Error({ message, status }: { message: string; status: number }) {
+export default function ErrorMessage({ message, status }: { message: string; status: number }) {
 	return (
 		<div className="flex-1 flex flex-col items-center justify-end">
 			<div className="flex items-center font-system">

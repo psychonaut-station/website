@@ -1,6 +1,7 @@
 import { publicLogFiles } from '@/app/lib/constants';
 import type { ExtendedRoundData, OverviewData, Picture, Player, RoundData } from '@/app/lib/definitions';
 import { get, head } from '@/app/lib/headers';
+import { sanitizeGameHtml } from '@/app/lib/sanitize';
 import { convertToUTC } from '@/app/lib/time';
 
 const revalidate = 3_600; // 1 hour
@@ -156,7 +157,7 @@ export async function getRound(roundId: number): Promise<Omit<ExtendedRoundData,
 			for (const picture of Object.values(picturesMetadata)) {
 				roundPictures.push({
 					id: picture.id,
-					desc: picture.desc,
+					desc: picture.desc && sanitizeGameHtml(picture.desc),
 					name: picture.name,
 					caption: picture.caption,
 					pixel_size_x: picture.pixel_size_x,

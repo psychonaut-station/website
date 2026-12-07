@@ -3,6 +3,7 @@
 import '@/app/styles/round-report.css';
 
 import clsx from 'clsx/lite';
+import parse from 'html-react-parser';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect } from 'react';
@@ -12,6 +13,7 @@ import { departmentColors, jobDepartments, threatTiers } from '@/app/lib/constan
 import { capitalize } from '@/app/lib/conversion';
 import { ExtendedRoundData, RoundData } from '@/app/lib/definitions';
 import { pictureImageLoader, roundCharacterImageLoader } from '@/app/lib/image-loader';
+import { withUniqueKeys } from '@/app/lib/keys';
 import { relativeTime } from '@/app/lib/time';
 import Carousel from '@/app/ui/carousel';
 import { LineChart } from '@/app/ui/chart';
@@ -116,7 +118,7 @@ function Players({ antagonists, stats, characters }: PlayersProps) {
 			<div className="flex flex-col items-center gap-3">
 				<span className="text-center text-3xl font-bold">Oyuncular</span>
 				<div className="flex flex-wrap justify-center gap-2 px-2 py-6 sm:px-14 md:px-18 xl:px-60">
-					{sortedLiving.map(({ name, real_name, ckey: key, job, species, module }, index) => {
+					{withUniqueKeys(sortedLiving, (player) => `${player.ckey}:${player.name}`).map(({ key: rowKey, item: { name, real_name, ckey: key, job, species, module } }) => {
 						const mob_name = real_name || name;
 						const colorStyle = { '--color': departmentColors[jobDepartments[job ?? '']] ?? '#c5c5c5' } as React.CSSProperties;
 						const antagonist = antagonists.filter(player => player.key === key && player.name === name);
@@ -125,7 +127,7 @@ function Players({ antagonists, stats, characters }: PlayersProps) {
 						const characterIcon = characterIndex !== undefined ? characters?.['characters'][characterIndex].icon : undefined;
 
 						return (
-							<Tooltip key={index} content={
+							<Tooltip key={rowKey} content={
 								<div className="flex flex-col gap-1 items-center min-w-64 max-w-96 w-max px-3 py-2 backdrop-blur-md border border-gray-700 rounded-md shadow-lg text-sm text-white">
 									<span className="font-bold text-lg flex flex-col items-center">
 										<div className="flex gap-4 items-center">
@@ -147,8 +149,8 @@ function Players({ antagonists, stats, characters }: PlayersProps) {
 									{antagonist.length > 0 && (
 										<>
 											<span className="font-bold text-[17px] text-red-500">Antagonist</span>
-											{antagonist.map(({ antagonist_name }, index) => (
-												<span key={index} className="font-medium text-white">{antagonist_name}</span>
+											{withUniqueKeys(antagonist, (role) => role.antagonist_name).map(({ key: roleKey, item: role }) => (
+												<span key={roleKey} className="font-medium text-white">{role.antagonist_name}</span>
 											))}
 										</>
 									)}
@@ -164,11 +166,11 @@ function Players({ antagonists, stats, characters }: PlayersProps) {
 			<div className="flex flex-col items-center gap-3">
 				<span className="text-center text-3xl font-bold">İzleyiciler</span>
 				<div className="flex flex-wrap justify-center gap-2 px-2 py-6 sm:px-14 md:px-18 xl:px-60">
-					{stats.ghosts.map(({ ckey: key }, index) => {
-							const ckey = key && key.toLowerCase().replace(/[^a-z0-9-_]/g, ''); // ckey in roundend log is infact not ckey
+					{withUniqueKeys(stats.ghosts, (ghost) => `${ghost.ckey}:${ghost.name}`).map(({ key: rowKey, item: { ckey: key } }) => {
+							const ckey = key?.toLowerCase().replace(/[^a-z0-9-_]/g, ''); // ckey in roundend log is infact not ckey
 
 							return (
-								<Link key={index} href={ckey && `/players/${ckey}` || '#'} className="border px-2 py-1 rounded-sm text-slate-400 border-slate-400 hover:bg-slate-400 hover:text-black transition-colors cursor-pointer">{ckey}</Link>
+								<Link key={rowKey} href={ckey && `/players/${ckey}` || '#'} className="border px-2 py-1 rounded-sm text-slate-400 border-slate-400 hover:bg-slate-400 hover:text-black transition-colors cursor-pointer">{ckey}</Link>
 							);
 					})}
 				</div>
@@ -216,9 +218,9 @@ function Logs({ logs }: LogsProps) {
 		<div className="flex flex-col items-center gap-3">
 			<span className="text-center text-3xl font-bold">Loglar</span>
 			<div className="flex flex-wrap justify-center gap-2 px-2 py-6 sm:px-14 md:px-18 xl:px-60">
-				{logs.map(({ name, src }, index) => (
+				{logs.map(({ name, src }) => (
 					<Link
-						key={index}
+						key={name}
 						href={src || '#'}
 						prefetch={false}
 						className={clsx(
@@ -255,13 +257,13 @@ function Pictures({ pictures }: PicturesProps) {
 						largeDesktop: 12,
 					}}
 				>
-					{pictures.map(({ name, id, caption, desc, src }, index) => (
-						<Tooltip key={index} content={
+					{pictures.map(({ name, id, caption, desc, src }) => (
+						<Tooltip key={id} content={
 							<div className="flex flex-col gap-3 items-center min-w-64 max-w-96 w-max px-3 py-2 backdrop-blur-md border border-gray-700 rounded-md shadow-lg">
 								<span className="font-bold">{name}</span>
 								{id && <div className="text-sm text-gray-400">{id}</div>}
 								{caption}
-								{desc && <div dangerouslySetInnerHTML={{ __html: desc }}/>}
+								{desc && <div>{parse(desc)}</div>}
 							</div>
 						}>
 							<div className="bg-black/30 rounded-md p-2 flex flex-col gap-2 items-center shadow-xs hover:shadow-md transition max-w-[45vw] sm:max-w-48">
@@ -288,7 +290,7 @@ function RoundEndReport({ data }: { data: string }) {
 	return (
 		<div className="flex flex-col items-center gap-3 md:px-24 lg:px-48 xl:px-96">
 			<span className="text-center text-3xl font-bold">Round Raporu</span>
-			<div dangerouslySetInnerHTML={{ __html: data.replaceAll('&nbsp;&nbsp;', '&nbsp;') }}/>
+			<div>{parse(data.replaceAll('&nbsp;&nbsp;', '&nbsp;'))}</div>
 		</div>
 	);
 }

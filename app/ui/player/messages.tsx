@@ -55,8 +55,8 @@ function MessageList() {
 				)}
 				{optimisticMessages && (
 					<div className="flex flex-col gap-6">
-						{optimisticMessages.data.map((item, index) => (
-							<Message key={index} message={item}/>
+						{optimisticMessages.data.map((item) => (
+							<Message key={item.id} message={item}/>
 						))}
 						{optimisticMessages.data.length === 0 && (
 							<div className="w-full text-center py-10 text-gray-400">Gösterilecek mesaj bulunamadı.</div>
@@ -110,8 +110,8 @@ function NoteList() {
 				)}
 				{optimisticNotes && (
 					<div className="flex flex-col gap-6">
-						{optimisticNotes.data.map((item, index) => (
-							<Message key={index} message={item}/>
+						{optimisticNotes.data.map((item) => (
+							<Message key={item.id} message={item}/>
 						))}
 						{optimisticNotes.data.length === 0 && (
 							<div className="w-full text-center py-10 text-gray-400">Gösterilecek not bulunamadı.</div>

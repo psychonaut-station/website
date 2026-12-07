@@ -63,8 +63,12 @@ export type Citation = {
 export type OverviewData = {
 	round_id: number;
 	threat_level: number;
+	dynamic_tier: number;
 	citations: number;
+	crimes: number;
 	deaths: number;
+	antagonist_count: number;
+	unique_antagonist_count: number;
 	readied_players: number;
 	players: number;
 	duration: number;
@@ -176,7 +180,7 @@ export type Antagonist = {
 	}[];
 };
 
-export interface Proxy {
+export interface ProxyRule {
 	matcher: string[];
 	condition: (request: NextRequest) => boolean;
 	action: (request: NextRequest) => Promise<Response | void>;

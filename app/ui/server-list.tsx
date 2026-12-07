@@ -16,8 +16,8 @@ export default function ServerList() {
 			{isLoading && !servers && !error && (
 				<ServerSkeleton />
 			)}
-			{servers?.map((status, index) => (
-				<Server key={index} status={status} />
+			{servers?.map((status) => (
+				<Server key={status.name} status={status} />
 			))}
 			{error && (
 				<span className="text-red-500">An error has occurred: {error.message}</span>

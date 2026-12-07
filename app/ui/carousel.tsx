@@ -28,7 +28,7 @@ export default function Carousel({
   },
 }: CarouselProps) {
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const innerRef = useRef<HTMLDivElement | null>(null);
+	const [inner, setInner] = useState<HTMLDivElement | null>(null);
 
 	const [canScrollLeft, setCanScrollLeft] = useState(false);
 	const [canScrollRight, setCanScrollRight] = useState(false);
@@ -76,23 +76,21 @@ export default function Carousel({
 
 		setCanScrollLeft(scrollLeft > 1);
 		setCanScrollRight(scrollLeft < maxScroll - 1);
-	}, [containerRef]);
+	}, []);
 
 	useEffect(() => {
-		const onResize = () => updateButtons();
+		const container = containerRef.current;
+		if (!container || !inner) return;
 
-		onResize();
+		const observer = new ResizeObserver(() => updateButtons());
+		observer.observe(container);
+		observer.observe(inner);
 
-		window.addEventListener('resize', onResize);
-
-		return () => {
-			window.removeEventListener('resize', onResize);
-		};
-	}, [updateButtons, children.length]);
+		return () => observer.disconnect();
+	}, [inner, updateButtons]);
 
 	const scrollByItems = (direction: 'left' | 'right') => {
 		const container = containerRef.current;
-		const inner = innerRef.current;
 
 		if (!container || !inner) return;
 
@@ -221,6 +219,7 @@ export default function Carousel({
 	return (
 		<div className="w-full flex items-center gap-3 relative">
 			<button
+				type="button"
 				className="p-2 rounded-full focus:outline-hidden bg-slate-100/0 hover:bg-slate-100/20 disabled:opacity-40 transition-colors"
 				style={{ cursor: canScrollLeft ? 'pointer' : 'not-allowed' }}
 				onClick={() => scrollByItems('left')}
@@ -235,11 +234,12 @@ export default function Carousel({
 				ref={containerRef}
 				onScroll={() => updateButtons()}
 			>
-				<div ref={innerRef} className="flex space-x-2 items-center">
+				<div ref={setInner} className="flex space-x-2 items-center">
 					{children}
 				</div>
 			</div>
 			<button
+				type="button"
 				className="p-2 rounded-full focus:outline-hidden bg-slate-100/0 hover:bg-slate-100/20 disabled:opacity-40 transition-colors"
 				style={{ cursor: canScrollRight ? 'pointer' : 'not-allowed' }}
 				onClick={() => scrollByItems('right')}

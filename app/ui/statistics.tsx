@@ -12,6 +12,7 @@ import { useScrollInto } from '@/app/hooks/useScrollInto';
 import { threatTiers } from '@/app/lib/constants';
 import { Citation, Death, OverviewData } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
+import { withUniqueKeys } from '@/app/lib/keys';
 import { minutesToHours } from '@/app/lib/time';
 import { LineChart } from '@/app/ui/chart';
 import { Pagination } from '@/app/ui/navigation';
@@ -42,6 +43,13 @@ const overviewCategories = {
 
 type OverviewCategory = keyof typeof overviewCategories;
 
+// categories drawn with a second line, in the order the tooltip reads them
+const secondaryLines: Partial<Record<OverviewCategory, { key: keyof OverviewData; stroke: string }>> = {
+	players: { key: 'readied_players', stroke: '#fcdf76' },
+	citations: { key: 'crimes', stroke: '#fc7a76ff' },
+	antagonist_count: { key: 'unique_antagonist_count', stroke: '#fc7a76ff' },
+};
+
 function Overview({ overview }: { overview: OverviewData[] }) {
 	const [selectedCategory, setSelectedCategory] = useState<OverviewCategory>('players');
 	const [nightHours, setNightHours] = useState(false);
@@ -57,26 +65,36 @@ function Overview({ overview }: { overview: OverviewData[] }) {
 		return round.duration > 10;
 	}).sort((a, b) => a.round_id - b.round_id), [overview, nightHours]);
 
-	// workaround for line animation on category change otherwise it doesn't animate
-	// might be related to https://github.com/recharts/recharts/issues/5114
-	const animated = useMemo(() => Array.from(filtered), [filtered, selectedCategory]);
+	// recharts doesn't animate a line when only its dataKey changes (https://github.com/recharts/recharts/issues/5114)
+	// so the lines read fixed keys and the data changes with the category instead
+	const chartData = useMemo(() => {
+		const secondary = secondaryLines[selectedCategory];
+		return filtered.map((round) => ({
+			round_id: round.round_id,
+			value: round[selectedCategory],
+			secondary: secondary && round[secondary.key],
+		}));
+	}, [filtered, selectedCategory]);
+	const secondaryStroke = secondaryLines[selectedCategory]?.stroke;
 
 	return (
 		<div className="w-full flex flex-col md:flex-row">
 			<div className="max-md:w-full h-min flex flex-col">
 				<div className="max-md:w-full h-min p-4 bg-gray-700/10 rounded-sm">
 					<h2 className="mb-4 text-white text-lg font-bold text-center md:text-base">Kategoriler</h2>
-					<ul className="space-y-2 [&>li]:px-4 [&>li]:py-2">
+					<ul className="space-y-2">
 						{Object.entries(overviewCategories).map(([category, name]) => (
-							<li
-								key={category}
-								className={clsx(
-									selectedCategory === category && 'bg-gray-500',
-									'text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap',
-								)}
-								onClick={() => setSelectedCategory(category as OverviewCategory)}
-							>
-								{name}
+							<li key={category}>
+								<button
+									type="button"
+									className={clsx(
+										selectedCategory === category && 'bg-gray-500',
+										'w-full px-4 py-2 text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap',
+									)}
+									onClick={() => setSelectedCategory(category as OverviewCategory)}
+								>
+									{name}
+								</button>
 							</li>
 						))}
 					</ul>
@@ -88,7 +106,7 @@ function Overview({ overview }: { overview: OverviewData[] }) {
 			</div>
 			<div className="max-md:w-full md:flex-1 rounded-xl overflow-x-hidden">
 				<div className="w-full flex justify-center">
-					<LineChart data={animated} margin={{ top: 5, right: 50, left: 0, bottom: 5 }}>
+					<LineChart data={chartData} margin={{ top: 5, right: 50, left: 0, bottom: 5 }}>
 						<XAxis dataKey="round_id" padding={{ left: 5, right: 5 }} />
 						<YAxis padding={{ bottom: 5 }} allowDecimals={false} />
 						<Tooltip
@@ -98,16 +116,8 @@ function Overview({ overview }: { overview: OverviewData[] }) {
 							/* @ts-expect-error i couldnt figure out */
 							content={<OverviewTooltip category={selectedCategory} />}
 						/>
-						<Line dataKey={selectedCategory} dot={false} type="monotone" />
-						{selectedCategory === 'players' && (
-							<Line dataKey="readied_players" dot={false} type="monotone" stroke="#fcdf76" />
-						)}
-						{selectedCategory === 'citations' && (
-							<Line dataKey="crimes" dot={false} type="monotone" stroke="#fc7a76ff" />
-						)}
-						{selectedCategory === 'antagonist_count' && (
-							<Line dataKey="unique_antagonist_count" dot={false} type="monotone" stroke="#fc7a76ff" />
-						)}
+						<Line dataKey="value" dot={false} type="monotone" />
+						{secondaryStroke && <Line dataKey="secondary" dot={false} type="monotone" stroke={secondaryStroke} />}
 					</LineChart>
 				</div>
 			</div>
@@ -211,17 +221,19 @@ function Events() {
 		<div className="w-full flex flex-col md:flex-row md:space-x-4">
 			<div className="max-md:w-full h-min p-4 mb-4 bg-gray-700/10 rounded-sm">
 				<h2 className="mb-4 text-white text-lg font-bold text-center md:text-base">Kategoriler</h2>
-				<ul className="space-y-2 [&>li]:px-4 [&>li]:py-2">
+				<ul className="space-y-2">
 					{Object.entries(eventCategories).map(([category, name]) => (
-						<li
-							key={category}
-							className={clsx(
-								selectedCategory === category && 'bg-gray-500',
-								'text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap',
-							)}
-							onClick={() => setSelectedCategory(category as EventCategory)}
-						>
-							{name}
+						<li key={category}>
+							<button
+								type="button"
+								className={clsx(
+									selectedCategory === category && 'bg-gray-500',
+									'w-full px-4 py-2 text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap',
+								)}
+								onClick={() => setSelectedCategory(category as EventCategory)}
+							>
+								{name}
+							</button>
 						</li>
 					))}
 				</ul>
@@ -236,7 +248,7 @@ function Events() {
 				)}
 				{!!optimisticEvents && (
 					<ul>
-						{optimisticEvents.data.map((item, index) => <Event key={index} item={item} />)}
+						{withUniqueKeys(optimisticEvents.data, eventKey).map(({ key, item }) => <Event key={key} item={item} />)}
 					</ul>
 				)}
 				{!!error && (
@@ -257,6 +269,13 @@ function Events() {
 			</div>
 		</div>
 	);
+}
+
+// events have no id, these fields together tell them apart, withUniqueKeys handles exact repeats
+function eventKey(item: Death | Citation) {
+	return 'name' in item
+		? `${item.tod}:${item.name}`
+		: `${item.timestamp}:${item.sender}:${item.recipient}`;
 }
 
 function Event({ item }: { item: Death | Citation }) {

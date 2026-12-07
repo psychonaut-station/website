@@ -9,6 +9,8 @@ import { verifyUser } from '@/app/lib/actions';
 import Button from '@/app/ui/button';
 import { NumberInput } from '@/app/ui/input';
 
+const otpPositions = [0, 1, 2, 3, 4, 5];
+
 export default function Verify() {
 	const { data: session, update } = useSession();
 
@@ -17,7 +19,7 @@ export default function Verify() {
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-	const [otp, setOtp] = useState<string[]>(new Array(6).fill(''));
+	const [otp, setOtp] = useState<string[]>(otpPositions.map(() => ''));
 
 	const router = useRouter();
 
@@ -124,13 +126,13 @@ export default function Verify() {
 				{!!error && <p className="text-red-500 text-sm mt-2">{error}</p>}
       </div>
       <div className="flex items-center gap-2" onPaste={handlePaste}>
-        {otp.map((digit, index) => (
+        {otpPositions.map((index) => (
           <Fragment key={index}>
 						<Button>
 							<NumberInput
 								ref={inputs[index]}
 								placeholder={String(index + 1)}
-								value={digit}
+								value={otp[index]}
 								onChange={(e) => handleChange(e, index)}
 								onKeyDown={(e) => handleKeyDown(e, index)}
 								className="w-8 h-12 text-2xl font-bold rounded-lg focus:placeholder:text-transparent"

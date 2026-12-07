@@ -8,7 +8,7 @@ type ErrorProps = {
 	reset: () => void;
 };
 
-export default function Error({ error }: ErrorProps) {
+export default function PlayerError({ error }: ErrorProps) {
 	useEffect(() => {
 		console.error(error);
 	}, [error]);

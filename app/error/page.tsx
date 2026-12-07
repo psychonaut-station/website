@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import Error from '@/app/ui/error';
+import ErrorMessage from '@/app/ui/error';
 
 export const metadata: Metadata = {
 	title: 'Hata',
@@ -19,5 +19,5 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
 
 async function ErrorPage({ params }: { params: Promise<{ message?: string; status?: string }> }) {
 	const { message, status } = await params;
-	return <Error message={message || 'Internal Server Error'} status={Number(status) || 500} />;
+	return <ErrorMessage message={message || 'Internal Server Error'} status={Number(status) || 500} />;
 }

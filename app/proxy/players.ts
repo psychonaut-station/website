@@ -1,4 +1,4 @@
-import type { Proxy } from '@/app/lib/definitions';
+import type { ProxyRule } from '@/app/lib/definitions';
 
 export default {
 	matcher: ['/players/:ckey*'],
@@ -16,4 +16,4 @@ export default {
 			return Response.redirect(new URL(url, request.nextUrl));
 		}
 	},
-} satisfies Proxy;
+} satisfies ProxyRule;

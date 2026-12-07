@@ -42,17 +42,19 @@ export default function Friends({ ckey }: { ckey: string; }) {
 				<div className="w-full flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
 					<div className="h-min p-4 bg-gray-700/10 rounded-sm">
 						<h2 className="mb-4 text-white text-lg font-bold text-center md:text-base">Kategoriler</h2>
-						<ul className="space-y-2 [&>li]:px-4 [&>li]:py-2">
+						<ul className="space-y-2">
 							{Object.entries(categories).map(([category, item]) => (
-								<li
-									key={category}
-									className={clsx(
-										activeCategory === category && 'bg-gray-500',
-										'text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap'
-									)}
-									onClick={() => setActiveCategory(category as Category)}
-								>
-									{item.name}
+								<li key={category}>
+									<button
+										type="button"
+										className={clsx(
+											activeCategory === category && 'bg-gray-500',
+											'w-full px-4 py-2 text-center cursor-pointer rounded-lg text-white hover:bg-gray-500 transition-colors text-nowrap'
+										)}
+										onClick={() => setActiveCategory(category as Category)}
+									>
+										{item.name}
+									</button>
 								</li>
 							))}
 						</ul>
@@ -246,6 +248,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 		if (friendship.user_ckey === ckey) { // sent request
 			return (
 				<button
+					type="button"
 					className={`${btnBase} bg-amber-500/10 text-amber-500 hover:bg-red-500/80 hover:text-white group/btn`}
 					onClick={() => declineFriend(friendship.id).then(onClick)}
 					title="İsteği iptal et"
@@ -258,6 +261,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 			return (
 				<>
 					<button
+						type="button"
 						className={`${btnBase} bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/80 hover:text-white`}
 						onClick={() => acceptFriend(friendship.id).then(onClick)}
 						title="Kabul et"
@@ -265,6 +269,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 						<UserRoundCheck className="text-sm sm:text-base" />
 					</button>
 					<button
+						type="button"
 						className={`${btnBase} bg-red-500/10 text-red-500 hover:bg-red-500/80 hover:text-white`}
 						onClick={() => declineFriend(friendship.id).then(onClick)}
 						title="Reddet"
@@ -277,6 +282,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 	} else if (friendship?.status === 'accepted') {
 		return (
 			<button
+				type="button"
 				className={`${btnBase} bg-indigo-500/10 text-indigo-400 hover:bg-red-500/80 hover:text-white group/btn`}
 				onClick={() => removeFriend(friendship.id).then(onClick)}
 				title="Arkadaşlıktan çıkar"
@@ -289,6 +295,7 @@ function FriendButton({ friendship, ckey, friend, onClick }: { friendship: Frien
 
 	return (
 		<button
+			type="button"
 			className={`${btnBase} bg-white/5 text-gray-400 hover:bg-indigo-600/80 hover:text-white`}
 			onClick={() => addFriend(friend).then(onClick)}
 			title="Arkadaş ekle"

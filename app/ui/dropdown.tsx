@@ -39,16 +39,10 @@ export default function Dropdown({ children, items }: DropdownProps) {
     };
   }, []);
 
-  const toggleDropdown = (event: React.MouseEvent) => {
-    event.preventDefault();
-    setIsOpen((prev) => !prev);
-  };
-
   return (
     <div ref={containerRef} className="relative inline-block text-sm z-100">
-      <details open={isOpen}>
+      <details open={isOpen} onToggle={(event) => setIsOpen(event.currentTarget.open)}>
         <summary
-          onClick={toggleDropdown}
           className="list-none cursor-pointer outline-hidden appearance-none [&::-webkit-details-marker]:hidden"
         >
           {children}

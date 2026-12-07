@@ -14,18 +14,14 @@ export function useScrollInto(id: string, trigger: any) {
 }
 
 export function useScrollIntoOnce(id: string, trigger: any) {
-	const done = useRef(false);
+	const scrolledTo = useRef<string | null>(null);
 
 	useEffect(() => {
-		if (!done.current && trigger) {
+		if (scrolledTo.current !== id && trigger) {
 			scrollIntoView(id);
-			done.current = true;
+			scrolledTo.current = id;
 		}
 	}, [id, trigger]);
-
-	useEffect(() => {
-		done.current = false;
-	}, [id]);
 }
 
 export function scrollIntoView(id: string) {

@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { parseRoundStats } from '@/app/lib/conversion';
 import { getBasicRound, getLogJson, getLogText, getRound } from '@/app/lib/data';
 import type { RawRoundStats } from '@/app/lib/definitions';
+import { sanitizeGameHtml } from '@/app/lib/sanitize';
 import { openGraph, title } from '@/app/metadata';
 import Round from '@/app/ui/round';
 
@@ -49,7 +50,8 @@ async function DynamicPage({ params }: Props) {
 	const reportFile = round.log_files.find(log => log.name.startsWith('round_end_data.html') && log.src !== undefined);
 	const statsFile = round.log_files.find(log => log.name.startsWith('round_end_data.json') && log.src !== undefined);
 
-	const report = reportFile?.src ? await getLogText(reportFile.src) : null;
+	const rawReport = reportFile?.src ? await getLogText(reportFile.src) : null;
+	const report = rawReport && sanitizeGameHtml(rawReport);
 
 	const stats = statsFile?.src ? await getLogJson<RawRoundStats>(statsFile.src) : null;
 	const parsedStats = stats ? await parseRoundStats(stats) : null;

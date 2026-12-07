@@ -6,14 +6,10 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!!**/bun.lock", "!**/node_modules", "!next-env.d.ts"]
+		"includes": ["**", "!!**/bun.lock"]
 	},
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab",
-		"indentWidth": 2,
-		"lineWidth": 120,
-		"lineEnding": "lf"
+		"lineWidth": 120
 	},
 	"linter": {
 		"enabled": true,
@@ -22,46 +18,15 @@
 			"react": "recommended"
 		},
 		"rules": {
-			"preset": "recommended",
-			"a11y": {
-				"noStaticElementInteractions": "warn",
-				"useButtonType": "warn",
-				"useKeyWithClickEvents": "warn"
-			},
-			"correctness": {
-				"useExhaustiveDependencies": {
-					"level": "warn",
-					"options": { "reportUnnecessaryDependencies": false }
-				}
-			},
-			"security": {
-				"noDangerouslySetInnerHtml": "warn"
-			},
-			"suspicious": {
-				"noArrayIndexKey": "warn",
-				"noExplicitAny": "off",
-				"noShadowRestrictedNames": "off"
-			}
+			"preset": "recommended"
 		}
 	},
 	"assist": {
-		"enabled": true,
-		"actions": {
-			"source": {
-				"organizeImports": {
-					"level": "on",
-					"options": {
-						"groups": [":PACKAGE:", ":BLANK_LINE:", ":ALIAS:", ":BLANK_LINE:", ":PATH:"]
-					}
-				}
-			}
-		}
+		"enabled": true
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "single",
-			"jsxQuoteStyle": "double",
-			"semicolons": "always"
+			"quoteStyle": "single"
 		}
 	},
 	"css": {

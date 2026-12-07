@@ -44,14 +44,14 @@ export function Navigation({ onPrevious, onNext, onChange, min, max, value, id }
 	}, [onChange, scrollIntoView]);
 
 	return (
-		<div className="[&>span]:cursor-pointer [&>span]:px-2">
-			<span className="inline-block" onClick={handlePrevious}><ChevronLeft /></span>
+		<div className="[&>button]:cursor-pointer [&>button]:px-2">
+			<button type="button" className="inline-block" onClick={handlePrevious} aria-label="Önceki sayfa"><ChevronLeft /></button>
 			<div className="inline-flex flex-row items-center">
 				<NumberInput value={value ?? 1} min={min ?? 1} max={max ?? 1} onChange={handleOnChange} />
 				<span className="cursor-default">/</span>
 				<NumberInput value={max ?? 1} disabled min={1} max={max ?? 1} />
 			</div>
-			<span className="inline-block" onClick={handleNext}><ChevronRight /></span>
+			<button type="button" className="inline-block" onClick={handleNext} aria-label="Sonraki sayfa"><ChevronRight /></button>
 			<div id={id} className="relative top-6"></div>
 		</div>
 	);
@@ -103,7 +103,7 @@ export function Pagination({
 		<div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-4">
 			<div className="ml-2 space-x-4" title="Sayfa boyutu">
 				{options.map(option => (
-					<span key={option} className={clsx(option === size && 'underline', 'hover:underline cursor-pointer')} onClick={() => onPageSizeChange?.(option)}>{option}</span>
+					<button type="button" key={option} className={clsx(option === size && 'underline', 'hover:underline cursor-pointer')} onClick={() => onPageSizeChange?.(option)}>{option}</button>
 				))}
 			</div>
 			<div className="flex items-center gap-1">

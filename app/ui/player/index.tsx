@@ -454,21 +454,21 @@ function FriendButton({ player }: { player: PlayerData; }) {
 	if (friendship?.status === 'pending') {
 		if (friendship.user_ckey === session?.user?.ckey) { // sent request
 			return (
-				<button className={`group ${btnBase}`} onClick={async () => await declineFriend(friendship.id).then(mutate)}>
+				<button type="button" className={`group ${btnBase}`} onClick={async () => await declineFriend(friendship.id).then(mutate)}>
 					<UserRoundClock className="block! group-hover:hidden!" />
 					<UserRoundMinus className="hidden! group-hover:block!" />
 				</button>
 			);
 		} else if (friendship.friend_ckey === session?.user?.ckey) {
 			return (
-				<button className={btnBase} onClick={async () => await acceptFriend(friendship.id).then(mutate)}>
+				<button type="button" className={btnBase} onClick={async () => await acceptFriend(friendship.id).then(mutate)}>
 					<UserRoundCheck />
 				</button>
 			);
 		}
 	} else if (friendship?.status === 'accepted') {
 		return (
-			<button className={`group ${btnBase}`} onClick={async () => await removeFriend(friendship.id).then(mutate)}>
+			<button type="button" className={`group ${btnBase}`} onClick={async () => await removeFriend(friendship.id).then(mutate)}>
 				<UsersRound className="block! group-hover:hidden!" />
 				<UserRoundMinus className="hidden! group-hover:block!" />
 			</button>
@@ -476,7 +476,7 @@ function FriendButton({ player }: { player: PlayerData; }) {
 	}
 
 	return (
-		<button className={btnBase} onClick={async () => await addFriend(player.ckey).then(mutate)}>
+		<button type="button" className={btnBase} onClick={async () => await addFriend(player.ckey).then(mutate)}>
 			<UserRoundPlus />
 		</button>
 	);

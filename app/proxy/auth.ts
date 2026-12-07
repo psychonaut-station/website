@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 
-import type { Proxy } from '@/app/lib/definitions';
+import type { ProxyRule } from '@/app/lib/definitions';
 
 const secret = process.env.NEXTAUTH_SECRET;
 
@@ -29,4 +29,4 @@ export default {
 			return NextResponse.redirect(url);
 		}
 	},
-} satisfies Proxy;
+} satisfies ProxyRule;

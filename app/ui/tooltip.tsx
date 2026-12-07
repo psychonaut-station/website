@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 type TooltipProps = {
@@ -10,7 +10,8 @@ export default function Tooltip({ children, content }: TooltipProps) {
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ top: 0, left: 0 });
 
-	const ref = useRef<HTMLDivElement | null>(null);
+	const ref = useRef<HTMLElement | null>(null);
+	const tooltipId = useId();
 
 	const updatePosition = useCallback(() => {
 		if (ref.current) {
@@ -51,11 +52,19 @@ export default function Tooltip({ children, content }: TooltipProps) {
 
   return (
     <>
-      <div ref={ref} className="inline-flex" onMouseEnter={show} onMouseLeave={hide}>
+      <figure
+        ref={ref}
+        className="inline-flex"
+        aria-describedby={visible ? tooltipId : undefined}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+      >
         {children}
-      </div>
+      </figure>
       {visible && createPortal(
-				<div style={position} className="fixed z-50 transform -translate-x-1/2">
+				<div id={tooltipId} role="tooltip" style={position} className="fixed z-50 transform -translate-x-1/2">
 					{content}
 				</div>,
 				document.body

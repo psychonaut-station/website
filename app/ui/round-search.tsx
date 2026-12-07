@@ -74,8 +74,8 @@ export default function RoundSearch() {
 				)}
 				{optimisticRounds && (
 					<div className="flex flex-wrap justify-center gap-4 px-2 pt-1">
-						{optimisticRounds.data.map((item, index) => (
-							<Round key={index} round={item} />
+						{optimisticRounds.data.map((item) => (
+							<Round key={item.round_id} round={item} />
 						))}
 					</div>
 				)}

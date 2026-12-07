@@ -7,6 +7,7 @@ import useSWRImmutable from 'swr/immutable';
 import { departmentColors, jobDepartments } from '@/app/lib/constants';
 import { type Ban as BanType } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
+import { withUniqueKeys } from '@/app/lib/keys';
 import { relativeTime } from '@/app/lib/time';
 
 export default function Bans() {
@@ -27,8 +28,8 @@ export default function Bans() {
           )}
           {bans && (
             <div className="flex flex-col gap-6">
-              {bans.toReversed().map((item, index) => (
-                <Ban key={index} ban={item} />
+              {bans.toReversed().map((item) => (
+                <Ban key={`${item.bantime}:${item.roles}:${item.a_ckey}`} ban={item} />
               ))}
 							{bans.length === 0 && (
 								<div className="w-full p-10 text-center text-gray-400">
