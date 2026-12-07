@@ -4,7 +4,8 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 config.autoAddCss = false;
 
-import { Geist, Geist_Mono as GeistMono } from 'next/font/google';
+import { GeistMono } from 'geist/font/mono';
+import { GeistSans } from 'geist/font/sans';
 import Image from 'next/image';
 import { Suspense } from 'react';
 
@@ -14,13 +15,6 @@ import NavLinks from '@/app/ui/nav-links';
 import { Providers } from '@/app/ui/provider';
 import SignInButton from '@/app/ui/sign-in-button';
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
-});
-const geistMono = GeistMono({
-	variable: '--font-geist-mono',
-});
-
 export { metadata } from '@/app/metadata';
 
 type RootLayoutProps = { children: React.ReactNode };
@@ -28,7 +22,7 @@ type RootLayoutProps = { children: React.ReactNode };
 export default function RootLayout({ children }: RootLayoutProps) {
 	return (
 		<html lang="tr">
-			<body className={`${geistSans.variable} ${geistMono.variable} font-sans text-white`}>
+			<body className={`${GeistSans.variable} ${GeistMono.variable} font-sans text-white`}>
 					<div className="w-screen h-screen overflow-y-auto scrollbar-hidden">
 						<Providers>
 							<div className="fixed right-4 top-4 text-sm z-100">
