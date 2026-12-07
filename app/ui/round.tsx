@@ -11,7 +11,7 @@ import { Tooltip as ChartTooltip, Line, type TooltipContentProps,XAxis, YAxis } 
 
 import { departmentColors, jobDepartments, threatTiers } from '@/app/lib/constants';
 import { capitalize } from '@/app/lib/conversion';
-import { ExtendedRoundData, RoundData } from '@/app/lib/definitions';
+import type { ExtendedRoundData, RoundData } from '@/app/lib/definitions';
 import { pictureImageLoader, roundCharacterImageLoader } from '@/app/lib/image-loader';
 import { withUniqueKeys } from '@/app/lib/keys';
 import { relativeTime } from '@/app/lib/time';
@@ -122,9 +122,9 @@ function Players({ antagonists, stats, characters }: PlayersProps) {
 						const mob_name = real_name || name;
 						const colorStyle = { '--color': departmentColors[jobDepartments[job ?? '']] ?? '#c5c5c5' } as React.CSSProperties;
 						const antagonist = antagonists.filter(player => player.key === key && player.name === name);
-						const ckey = key && key.toLowerCase().replace(/[^a-z0-9-_]/g, ''); // ckey in roundend log is infact not ckey
-						const characterIndex = characters?.['indices'][`${mob_name}_${ckey}`];
-						const characterIcon = characterIndex !== undefined ? characters?.['characters'][characterIndex].icon : undefined;
+						const ckey = key?.toLowerCase().replace(/[^a-z0-9-_]/g, '') ?? null; // ckey in roundend log is infact not ckey
+						const characterIndex = characters?.indices[`${mob_name}_${ckey}`];
+						const characterIcon = characterIndex !== undefined ? characters?.characters[characterIndex].icon : undefined;
 
 						return (
 							<Tooltip key={rowKey} content={
@@ -199,7 +199,7 @@ function Population({ population }: PopulationProps) {
 }
 
 function PopulationChartTooltip({ active, payload, label }: TooltipContentProps<number, string>) {
-	if (active && payload && payload.length) {
+	if (active && payload?.length) {
 				return (
 					<div className="[&>p]:text-center [&>p]:text-gray-100 [&>p:last-child]:text-gray-400 [&>p:last-child]:text-sm">
 						<p>{`${payload[0].value} kişi`}</p>
@@ -314,7 +314,7 @@ function sortByJob<T extends { job?: string | null }>(arr: T[]) {
   }
 
   knowns.sort((a, b) => {
-    return jobOrder[a.job!] - jobOrder[b.job!];
+    return jobOrder[a.job ?? ''] - jobOrder[b.job ?? ''];
   });
 
   const unknownGroups: Record<string, T[]> = {};

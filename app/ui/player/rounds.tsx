@@ -7,7 +7,7 @@ import useSWRImmutable from 'swr/immutable';
 import { useDebounce } from 'use-debounce';
 
 import { useScrollInto } from '@/app/hooks/useScrollInto';
-import { CharacterLogs, Manifest } from '@/app/lib/definitions';
+import type { CharacterLogs, Manifest } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import { roundCharacterImageLoader } from '@/app/lib/image-loader';
 import { Pagination } from '@/app/ui/navigation';
@@ -88,8 +88,8 @@ function Round({ manifest, ckey }: { manifest: Manifest, ckey: string }) {
   });
 
   const { data: characterLogsData } = useSWRImmutable<CharacterLogs>(`/api/rounds/character-logs?round_id=${manifest.round_id}`, fetcher);
-	const characterIndex = characterLogsData?.['indices'][`${manifest.character_name}_${ckey}`];
-	const characterIcon = characterIndex !== undefined ? characterLogsData?.['characters'][characterIndex].icon : undefined;
+	const characterIndex = characterLogsData?.indices[`${manifest.character_name}_${ckey}`];
+	const characterIcon = characterIndex !== undefined ? characterLogsData?.characters[characterIndex].icon : undefined;
 
   return (
     <Link

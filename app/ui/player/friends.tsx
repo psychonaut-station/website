@@ -8,7 +8,7 @@ import useSWR from 'swr';
 import useSWRImmutable from 'swr/immutable';
 
 import { acceptFriend, addFriend, declineFriend, removeFriend } from '@/app/lib/actions';
-import { FriendsData, Friendship } from '@/app/lib/definitions';
+import type { FriendsData, Friendship } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import Sprite from '@/app/ui/player/sprite';
 
@@ -141,9 +141,9 @@ function FindFriends({ ckey, mutate }: { ckey: string; mutate: () => void; }) {
 
 	const onInput = useCallback(() => {
 		clearTimeout(timeoutRef.current);
-		timeoutRef.current = setTimeout(() => {
+		timeoutRef.current = window.setTimeout(() => {
 			setInput(inputRef.current?.value ?? '');
-		}, 500) as any as number;
+		}, 500);
 	}, []);
 
 	useEffect(() => {
@@ -230,7 +230,7 @@ function LazyFriendCard({ ckey, friend, mutate: mutateFriends }: { ckey: string;
 
 	if (friendship === undefined) {
 		// todo: skeleton iyi olurdu
-		return <></>;
+		return null;
 	}
 
 	const mutate = () => {

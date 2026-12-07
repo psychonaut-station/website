@@ -430,7 +430,7 @@ function FriendButton({ player }: { player: PlayerData; }) {
 	}, [ckey, self, mutate]);
 
 	if (self || !ckey) {
-		return <></>;
+		return null;
 	}
 
 	if (error) {
@@ -448,7 +448,7 @@ function FriendButton({ player }: { player: PlayerData; }) {
 	}
 
 	if (friendship === undefined ) {
-		return <></>;
+		return null;
 	}
 
 	if (friendship?.status === 'pending') {

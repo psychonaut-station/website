@@ -5,9 +5,8 @@ import Link from 'next/link';
 import useSWRImmutable from 'swr/immutable';
 
 import { departmentColors, jobDepartments } from '@/app/lib/constants';
-import { type Ban as BanType } from '@/app/lib/definitions';
+import type { Ban as BanType } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
-import { withUniqueKeys } from '@/app/lib/keys';
 import { relativeTime } from '@/app/lib/time';
 
 export default function Bans() {

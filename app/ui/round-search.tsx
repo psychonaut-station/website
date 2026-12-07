@@ -7,7 +7,7 @@ import useSWRImmutable from 'swr/immutable';
 import { useDebounce } from 'use-debounce';
 
 import { useScrollInto, useScrollIntoOnce } from '@/app/hooks/useScrollInto';
-import { RoundData } from '@/app/lib/definitions';
+import type { RoundData } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import { relativeTime } from '@/app/lib/time';
 import { Pagination } from '@/app/ui/navigation';
@@ -37,14 +37,14 @@ export default function RoundSearch() {
 
 	const onInput = useCallback(() => {
 		clearTimeout(timeoutRef.current);
-		timeoutRef.current = setTimeout(() => {
+		timeoutRef.current = window.setTimeout(() => {
 			if (inputRef.current) {
 				const value = inputRef.current.value ?? '';
 				const safeValue = String(Math.min(Math.max(Number(value.replaceAll(/[^0-9]/g, '')) ?? 0, 0), Number.MAX_SAFE_INTEGER));
 
 				setInput(safeValue === '0' ? '' : safeValue);
 			}
-		}, 500) as any as number;
+		}, 500);
 	}, []);
 
 	useEffect(() => {

@@ -22,7 +22,7 @@ export default function SignInButton() {
     return;
   }
 
-	if(session && session.user) {
+	if(session?.user) {
 		return <Dropdown items={menuItems}><Button>{session.user.name}</Button></Dropdown>;
 	}
 

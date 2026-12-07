@@ -69,6 +69,19 @@
 	line-height: 8px;
 }
 
+.tooltip_container {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 6px;
+	margin: 0 2px;
+	border-radius: 0.25rem;
+	background: rgba(255, 255, 255, .04);
+	border: 1px solid rgba(255, 255, 255, .08);
+	cursor: help;
+}
+
 .panel .tooltip_container {
 	white-space: nowrap;
 }
@@ -92,19 +105,6 @@
 
 .panel .tooltip_hover b {
   margin-right: 6px;
-}
-
-.tooltip_container {
-	position: relative;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 2px 6px;
-	margin: 0 2px;
-	border-radius: 0.25rem;
-	background: rgba(255, 255, 255, .04);
-	border: 1px solid rgba(255, 255, 255, .08);
-	cursor: help;
 }
 
 .tooltip_hover {

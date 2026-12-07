@@ -183,7 +183,7 @@ export type Antagonist = {
 export interface ProxyRule {
 	matcher: string[];
 	condition: (request: NextRequest) => boolean;
-	action: (request: NextRequest) => Promise<Response | void>;
+	action: (request: NextRequest) => Promise<Response | undefined>;
 }
 
 export type TicketLog = {

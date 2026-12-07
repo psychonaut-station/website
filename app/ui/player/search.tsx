@@ -21,9 +21,9 @@ export default function Search() {
 
 	const onInput = useCallback(() => {
 		clearTimeout(timeoutRef.current);
-		timeoutRef.current = setTimeout(() => {
+		timeoutRef.current = window.setTimeout(() => {
 			setInput(inputRef.current?.value ?? '');
-		}, 500) as any as number;
+		}, 500);
 	}, []);
 
 	useEffect(() => {

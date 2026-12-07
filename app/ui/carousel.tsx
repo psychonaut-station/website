@@ -214,7 +214,7 @@ export default function Carousel({
 		};
 	}, [updateButtons]);
 
-	if (children.length === 0) return <></>;
+	if (children.length === 0) return null;
 
 	return (
 		<div className="w-full flex items-center gap-3 relative">

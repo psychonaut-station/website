@@ -1,12 +1,11 @@
 import { Suspense } from 'react';
 
-import { getAuthSession } from '@/app/lib/auth';
+import { getVerifiedCkey } from '@/app/lib/auth';
 import Rounds from '@/app/ui/player/rounds';
 
 async function RoundsPage() {
-	const session = await getAuthSession();
-	// proxy/auth.ts ensures user is authenticated before reaching here
-	return <Rounds ckey={session!.user!.ckey!}/>;
+	const ckey = await getVerifiedCkey();
+	return <Rounds ckey={ckey}/>;
 }
 
 export default async function Page() {

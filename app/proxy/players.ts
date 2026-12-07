@@ -12,7 +12,7 @@ export default {
 		const [, , ckey, ...rest] = request.nextUrl.pathname.split('/');
 
 		if (ckey !== ckey.toLowerCase()) {
-			const url = '/players/' + ckey.toLowerCase() + rest.map((v) => `/${v}`).join('');
+			const url = `/players/${ckey.toLowerCase()}${rest.map((v) => `/${v}`).join('')}`;
 			return Response.redirect(new URL(url, request.nextUrl));
 		}
 	},

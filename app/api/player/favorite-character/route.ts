@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import * as z from 'zod';
 
 import { buildUrl } from '@/app/lib/data';

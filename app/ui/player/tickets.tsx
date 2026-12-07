@@ -8,7 +8,7 @@ import useSWRImmutable from 'swr/immutable';
 import { useDebounce } from 'use-debounce';
 
 import { useScrollInto } from '@/app/hooks/useScrollInto';
-import { TicketGroup } from '@/app/lib/definitions';
+import type { TicketGroup } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import { Pagination } from '@/app/ui/navigation';
 

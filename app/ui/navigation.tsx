@@ -1,13 +1,13 @@
 import clsx from 'clsx/lite';
 import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react';
-import { ChangeEvent, useCallback, useEffect, useMemo } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useMemo } from 'react';
 
 import { NumberInput } from '@/app/ui/input';
 
 type NavigationProps = {
-	onPrevious?: () => boolean | void;
-	onNext?: () => boolean | void;
-	onChange?: (value: number) => boolean | void;
+	onPrevious?: () => void;
+	onNext?: () => void;
+	onChange?: (value: number) => void;
 	min?: number;
 	max?: number;
 	value?: number;
@@ -26,19 +26,22 @@ export function Navigation({ onPrevious, onNext, onChange, min, max, value, id }
 	}, [id]);
 
 	const handlePrevious = useCallback(() => {
-		if (onPrevious && onPrevious() !== false) {
+		if (onPrevious) {
+			onPrevious();
 			scrollIntoView();
 		}
 	}, [onPrevious, scrollIntoView]);
 
 	const handleNext = useCallback(() => {
-		if (onNext && onNext() !== false) {
+		if (onNext) {
+			onNext();
 			scrollIntoView();
 		}
 	}, [onNext, scrollIntoView]);
 
 	const handleOnChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-		if (onChange && onChange(+event.target.value) !== false) {
+		if (onChange) {
+			onChange(+event.target.value);
 			scrollIntoView();
 		}
 	}, [onChange, scrollIntoView]);
@@ -64,8 +67,8 @@ type PaginationProps = {
 	totalCount: number | undefined;
 	options?: readonly number[];
 	loading: boolean;
-	onPageChange?: (page: number) => boolean | void;
-	onPageSizeChange?: (size: number) => boolean | void;
+	onPageChange?: (page: number) => void;
+	onPageSizeChange?: (size: number) => void;
 };
 
 export function Pagination({

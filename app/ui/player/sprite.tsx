@@ -1,6 +1,6 @@
 'use client';
 
-import { ImageLoaderProps } from 'next/image';
+import type { ImageLoaderProps } from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 
 import placeholder from '@/app/images/empty-character.png';

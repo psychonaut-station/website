@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export function useScrollInto(id: string, trigger: any) {
+export function useScrollInto(id: string, trigger: unknown) {
 	const last = useRef(false);
 
 	useEffect(() => {
@@ -13,7 +13,7 @@ export function useScrollInto(id: string, trigger: any) {
 	}, [id, trigger]);
 }
 
-export function useScrollIntoOnce(id: string, trigger: any) {
+export function useScrollIntoOnce(id: string, trigger: unknown) {
 	const scrolledTo = useRef<string | null>(null);
 
 	useEffect(() => {

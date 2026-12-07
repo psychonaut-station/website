@@ -26,7 +26,7 @@ function ChartContainer({ children, height, setWidth, ...props }: ChartContainer
 
 	return (
 		<ResponsiveContainer ref={chartRef} width="100%" height={height} {...props}>
-			{chartWidth ? <>{children}</> : <></>}
+			{chartWidth ? children : null}
 		</ResponsiveContainer>
 	);
 }

@@ -3,7 +3,7 @@
 import { LoaderCircle } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { ChangeEvent, Fragment, KeyboardEvent, useEffect,useRef, useState } from 'react';
+import { type ChangeEvent, Fragment, type KeyboardEvent, useEffect,useRef, useState } from 'react';
 
 import { verifyUser } from '@/app/lib/actions';
 import Button from '@/app/ui/button';

@@ -10,7 +10,7 @@ import { useDebounce } from 'use-debounce';
 
 import { useScrollInto } from '@/app/hooks/useScrollInto';
 import { threatTiers } from '@/app/lib/constants';
-import { Citation, Death, OverviewData } from '@/app/lib/definitions';
+import type { Citation, Death, OverviewData } from '@/app/lib/definitions';
 import fetcher from '@/app/lib/fetcher';
 import { withUniqueKeys } from '@/app/lib/keys';
 import { minutesToHours } from '@/app/lib/time';
@@ -126,7 +126,7 @@ function Overview({ overview }: { overview: OverviewData[] }) {
 }
 
 function OverviewTooltip({ active, payload, label, category }: TooltipContentProps<number, string> & { category: OverviewCategory; }) {
-	if (active && payload && payload.length) {
+	if (active && payload?.length) {
 		switch (category) {
 			case 'players':
 				return (
