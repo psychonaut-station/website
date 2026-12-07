@@ -12,7 +12,6 @@
   requiredCredentials = [
     "API_KEY"
     "NEXTAUTH_SECRET"
-    "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
     "AUTH_DISCORD_ID"
     "AUTH_DISCORD_SECRET"
     "VERIFY_WEBHOOK_URL"
@@ -20,6 +19,12 @@
 
   # fail early with a clear message instead of next starting with a missing secret
   startScript = pkgs.writeShellScript "psychonaut-website-start" ''
+    # replaces the key generated at build time, which is readable by anyone from the nix store
+    # a fresh key on every start is fine since there is only one instance
+    if [ -z "''${NEXT_SERVER_ACTIONS_ENCRYPTION_KEY:-}" ]; then
+      export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="$(${pkgs.coreutils}/bin/head -c 32 /dev/urandom | ${pkgs.coreutils}/bin/base64)"
+    fi
+
     ${lib.concatMapStrings (name: ''
         if [ -z "''${${name}:-}" ]; then
           echo "${name} is not set, add it to ${cfg.credentialsFile}" >&2
@@ -30,6 +35,7 @@
     if [ -n "$missing" ]; then
       exit 1
     fi
+
     exec ${lib.getExe cfg.package}
   '';
 in {
@@ -94,9 +100,6 @@ in {
           Absolute path to the environment file containing credentials for the service.
           Required environment variables:
           ${lib.concatMapStrings (name: "  - ${name}\n") requiredCredentials}
-          NEXT_SERVER_ACTIONS_ENCRYPTION_KEY replaces the key generated at build time, which
-          would otherwise be readable by anyone from the nix store. Generate it with
-          `openssl rand -base64 32`.
         '';
       };
     };
