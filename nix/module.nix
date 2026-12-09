@@ -7,8 +7,6 @@
   inherit (lib) mkEnableOption mkOption mkIf types;
   cfg = config.services.psychonaut-website;
 
-  defaultUser = "psychonaut-website";
-
   requiredCredentials = [
     "API_KEY"
     "NEXTAUTH_SECRET"
@@ -46,24 +44,6 @@ in {
       package = mkOption {
         type = types.package;
         description = "The psychonaut-website package to run. Defaults to the package built by this flake.";
-      };
-
-      user = mkOption {
-        type = types.str;
-        default = defaultUser;
-        description = ''
-          The user to run the service as. The user is created only when this is left at the default,
-          otherwise it has to be defined elsewhere.
-        '';
-      };
-
-      group = mkOption {
-        type = types.str;
-        default = defaultUser;
-        description = ''
-          The group to run the service as. The group is created only when this is left at the default,
-          otherwise it has to be defined elsewhere.
-        '';
       };
 
       hostname = mkOption {
@@ -117,16 +97,6 @@ in {
       }
     ];
 
-    users.users = mkIf (cfg.user == defaultUser) {
-      ${defaultUser} = {
-        isSystemUser = true;
-        group = cfg.group;
-      };
-    };
-    users.groups = mkIf (cfg.group == defaultUser) {
-      ${defaultUser} = {};
-    };
-
     systemd.services.psychonaut-website = {
       description = "Psychonaut Website";
       wantedBy = ["multi-user.target"];
@@ -144,20 +114,17 @@ in {
         NEXT_TELEMETRY_DISABLED = "1";
       };
       serviceConfig = {
-        User = cfg.user;
-        Group = cfg.group;
+        DynamicUser = true;
         ExecStart = startScript;
         Restart = "on-failure";
         RestartSec = "10s";
         EnvironmentFile = cfg.credentialsFile;
 
-        # .next/cache is an empty read-only directory in the package
-				# mount the writable cache directory over it
+        # .next/cache in the package is a symlink to this directory
         CacheDirectory = "psychonaut-website";
         CacheDirectoryMode = "0700";
-        BindPaths = ["/var/cache/psychonaut-website:${cfg.package}/share/psychonaut-website/.next/cache"];
 
-        # hardening
+        # Hardening.
         # MemoryDenyWriteExecute is left out on purpose, bun's JIT needs W+X memory
         CapabilityBoundingSet = "";
         AmbientCapabilities = "";

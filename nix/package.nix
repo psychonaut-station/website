@@ -57,11 +57,12 @@ in
     '';
 
     # next writes its runtime cache (fetch cache, optimized images) into .next/cache, which is
-    # read-only in the store. leave an empty directory there for the module to bind mount a
-    # writable one over
+    # read-only in the store. point it at the CacheDirectory of the module's service.
+    # a symlink instead of a bind mount, because with DynamicUser systemd makes the directory
+    # writable through an id mapped mount at exactly this path, which a bind mount would bypass
     postInstall = ''
       rm -rf "$out/share/$pname/.next/cache"
-      mkdir "$out/share/$pname/.next/cache"
+      ln -s /var/cache/psychonaut-website "$out/share/$pname/.next/cache"
     '';
 
     startScript = ''
