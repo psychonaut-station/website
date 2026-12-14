@@ -120,7 +120,10 @@ in {
         RestartSec = "10s";
         EnvironmentFile = cfg.credentialsFile;
 
-        # .next/cache in the package is a symlink to this directory
+        # the package builds its working tree in RUNTIME_DIRECTORY on every start
+        # and points .next/cache at CACHE_DIRECTORY, so the cache survives restarts and upgrades
+        RuntimeDirectory = "psychonaut-website";
+        RuntimeDirectoryMode = "0700";
         CacheDirectory = "psychonaut-website";
         CacheDirectoryMode = "0700";
 
