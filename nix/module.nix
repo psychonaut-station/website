@@ -68,6 +68,17 @@ in {
         description = "The url of the CDN to be used by the service.";
       };
 
+      internalUrl = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "http://127.0.0.1:8080";
+        description = ''
+          The local address of the reverse proxy that serves productionUrl and cdnUrl. When set, the
+          server fetches the round logs and the CDN's files from it directly, with the public host in
+          the Host header, instead of through the CDN in front of the proxy.
+        '';
+      };
+
       apiUrl = mkOption {
         type = types.str;
         description = "The url of the API to be used by the service.";
@@ -102,17 +113,21 @@ in {
       wantedBy = ["multi-user.target"];
       wants = ["network-online.target"];
       after = ["network-online.target"];
-      environment = {
-        NODE_ENV = "production";
-        HOSTNAME = cfg.hostname;
-        PORT = toString cfg.port;
-        PRODUCTION_URL = cfg.productionUrl;
-        CDN_URL = cfg.cdnUrl;
-        API_URL = cfg.apiUrl;
-        NEXTAUTH_URL = cfg.productionUrl;
-        SERVER_GITHUB = "https://github.com/psychonaut-station/PsychonautStation";
-        NEXT_TELEMETRY_DISABLED = "1";
-      };
+      environment =
+        {
+          NODE_ENV = "production";
+          HOSTNAME = cfg.hostname;
+          PORT = toString cfg.port;
+          PRODUCTION_URL = cfg.productionUrl;
+          CDN_URL = cfg.cdnUrl;
+          API_URL = cfg.apiUrl;
+          NEXTAUTH_URL = cfg.productionUrl;
+          SERVER_GITHUB = "https://github.com/psychonaut-station/PsychonautStation";
+          NEXT_TELEMETRY_DISABLED = "1";
+        }
+        // lib.optionalAttrs (cfg.internalUrl != null) {
+          INTERNAL_URL = cfg.internalUrl;
+        };
       serviceConfig = {
         DynamicUser = true;
         ExecStart = startScript;

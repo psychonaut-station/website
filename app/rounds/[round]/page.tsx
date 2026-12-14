@@ -11,12 +11,20 @@ import Round from "@/app/ui/round";
 
 type Props = {
     params: Promise<{
-        round: number;
+        round: string;
     }>;
 };
 
+function parseRoundId(segment: string): number | null {
+    return /^\d+$/.test(segment) ? Number(segment) : null;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { round: roundId } = await params;
+    const roundId = parseRoundId((await params).round);
+
+    if (roundId === null) {
+        return { title: "404", openGraph };
+    }
 
     let round: Awaited<ReturnType<typeof getBasicRound>>;
 
@@ -39,7 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function DynamicPage({ params }: Props) {
-    const { round: roundId } = await params;
+    const roundId = parseRoundId((await params).round);
+
+    if (roundId === null) {
+        notFound();
+    }
 
     const round = await getRound(roundId);
 
@@ -58,7 +70,15 @@ async function DynamicPage({ params }: Props) {
     const report = rawReport && sanitizeGameHtml(rawReport);
 
     const stats = statsFile?.src ? await getLogJson<RawRoundStats>(statsFile.src) : null;
-    const parsedStats = stats ? await parseRoundStats(stats) : null;
+    let parsedStats: Awaited<ReturnType<typeof parseRoundStats>> | null = null;
+
+    if (stats) {
+        try {
+            parsedStats = await parseRoundStats(stats);
+        } catch (error) {
+            console.error(`Round stats ${statsFile?.src}:`, error);
+        }
+    }
 
     const fullRound = { ...round, roundend_stats: parsedStats };
 

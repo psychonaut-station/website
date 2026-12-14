@@ -1,6 +1,6 @@
 import { publicLogFiles } from "@/app/lib/constants";
 import type { ExtendedRoundData, OverviewData, Picture, Player, RoundData } from "@/app/lib/definitions";
-import { get, head } from "@/app/lib/headers";
+import { get, getPublic, headPublic } from "@/app/lib/headers";
 import { sanitizeGameHtml } from "@/app/lib/sanitize";
 import { convertToUTC } from "@/app/lib/time";
 
@@ -154,7 +154,10 @@ export async function getRound(roundId: number): Promise<Omit<ExtendedRoundData,
         (await getCharacterIcons(roundId, formattedPath)) || null;
 
     try {
-        const picturesMetadataRequest = await get(`${pictureLogsEndpoint}/${formattedPath}/metadata.json`, revalidate);
+        const picturesMetadataRequest = await getPublic(
+            `${pictureLogsEndpoint}/${formattedPath}/metadata.json`,
+            revalidate
+        );
 
         if (picturesMetadataRequest.ok) {
             const picturesMetadata: Record<string, Picture> = await picturesMetadataRequest.json();
@@ -184,7 +187,7 @@ export async function getRound(roundId: number): Promise<Omit<ExtendedRoundData,
         };
 
         try {
-            const logFileResponse = await head(fileUrl, revalidate);
+            const logFileResponse = await headPublic(fileUrl, revalidate);
 
             if (logFileResponse.ok) {
                 logFile.src = fileUrl;
@@ -204,32 +207,39 @@ export async function getRound(roundId: number): Promise<Omit<ExtendedRoundData,
     };
 }
 
-export async function getLogText(url: string): Promise<string | null> {
-    const logResponse = await get(url, revalidate);
+async function getLog<T>(url: string, read: (response: Response) => Promise<T>): Promise<T | null> {
+    let logResponse: Response;
+
+    try {
+        logResponse = await getPublic(url, revalidate);
+    } catch (error) {
+        console.error(`Round log ${url}:`, error);
+        throw new Error("Internal API Error");
+    }
 
     if (!logResponse.ok) {
         if (logResponse.status === 404) {
             return null;
         }
 
+        console.error(`Round log ${url}: HTTP ${logResponse.status}`);
         throw new Error("Internal API Error");
     }
 
-    return await logResponse.text();
+    try {
+        return await read(logResponse);
+    } catch (error) {
+        console.error(`Round log ${url}: could not be read`, error);
+        return null;
+    }
+}
+
+export async function getLogText(url: string): Promise<string | null> {
+    return await getLog(url, (response) => response.text());
 }
 
 export async function getLogJson<T>(url: string): Promise<T | null> {
-    const logResponse = await get(url, revalidate);
-
-    if (!logResponse.ok) {
-        if (logResponse.status === 404) {
-            return null;
-        }
-
-        throw new Error("Internal API Error");
-    }
-
-    return await logResponse.json();
+    return await getLog(url, (response) => response.json() as Promise<T>);
 }
 
 export async function getCharacterIcons(roundId: number, path?: string): Promise<ExtendedRoundData["character_logs"]> {
@@ -242,7 +252,7 @@ export async function getCharacterIcons(roundId: number, path?: string): Promise
     let characterLogs: ExtendedRoundData["character_logs"] = null;
 
     try {
-        const request = await get(`${characterLogsEndpoint}/${path}/metadata.json`, revalidate);
+        const request = await getPublic(`${characterLogsEndpoint}/${path}/metadata.json`, revalidate);
 
         if (request.ok) {
             characterLogs = await request.json();
